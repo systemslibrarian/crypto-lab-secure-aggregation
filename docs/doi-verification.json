@@ -1,0 +1,162 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each DOI resolves in OpenAlex with the cited title, authors, year and pages. The Kairouz, Liu and Steinke DOI is the arXiv DOI; OpenAlex records the ICML 2021 pages cited. Diffie and Hellman (CL10131) and Kairouz, Liu and Steinke (CL33126) are in the Master Catalog; the other six are not. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1145/3133956.3133982",
+      "title": "Practical Secure Aggregation for Privacy-Preserving Machine Learning",
+      "authors": [
+        "Keith Bonawitz",
+        "Vladimir Ivanov",
+        "Ben Kreuter",
+        "Antonio Marcedone",
+        "H. Brendan McMahan",
+        "Sarvar Patel",
+        "Daniel Ramage",
+        "Aaron Segal",
+        "Karn Seth"
+      ],
+      "year": 2017,
+      "openalexId": "W2767079719",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1175-1191",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "Keith Bonawitz, Vladimir Ivanov, Ben Kreuter, Antonio Marcedone, H. Brendan McMahan, Sarvar Patel, Daniel Ramage, Aaron Segal and Karn Seth, “Practical Secure Aggregation for Privacy-Preserving Machine Learning,” ACM CCS 2017, pp. 1175–1191.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3133956.3133982",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1145/359168.359176",
+      "title": "How to share a secret",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "year": 1979,
+      "openalexId": "W2141420453",
+      "venue": "Communications of the ACM",
+      "pages": "612-613",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "Adi Shamir, “How to Share a Secret,” Communications of the ACM 22(11), 1979, pp. 612–613.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/359168.359176",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1109/TIT.1976.1055638",
+      "title": "New directions in cryptography",
+      "authors": [
+        "Whitfield Diffie",
+        "Martin E. Hellman"
+      ],
+      "year": 1976,
+      "openalexId": "W2156186849",
+      "venue": "IEEE Transactions on Information Theory",
+      "pages": "644-654",
+      "catalogId": "CL10131",
+      "catalogNote": "In the Master Catalog as CL10131.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "Whitfield Diffie and Martin E. Hellman, “New Directions in Cryptography,” IEEE Transactions on Information Theory 22(6), 1976, pp. 644–654.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TIT.1976.1055638",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/BF00206326",
+      "title": "The dining cryptographers problem: Unconditional sender and recipient untraceability",
+      "authors": [
+        "David Chaum"
+      ],
+      "year": 1988,
+      "openalexId": "W2087811006",
+      "venue": "Journal of Cryptology",
+      "pages": "65-75",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "David Chaum, “The Dining Cryptographers Problem: Unconditional Sender and Recipient Untraceability,” Journal of Cryptology 1(1), 1988, pp. 65–75.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF00206326",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1145/3372297.3417885",
+      "title": "Secure Single-Server Aggregation with (Poly)Logarithmic Overhead",
+      "authors": [
+        "James Bell",
+        "Kallista Bonawitz",
+        "Adrià Gascón",
+        "Tancrède Lepoint",
+        "Mariana Raykova"
+      ],
+      "year": 2020,
+      "openalexId": "W3037821247",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1253-1269",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "James Bell, Kallista Bonawitz, Adrià Gascón, Tancrède Lepoint and Mariana Raykova, “Secure Single-Server Aggregation with (Poly)Logarithmic Overhead,” ACM CCS 2020, pp. 1253–1269.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417885",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/11681878_14",
+      "title": "Calibrating Noise to Sensitivity in Private Data Analysis",
+      "authors": [
+        "Cynthia Dwork",
+        "Frank McSherry",
+        "Kobbi Nissim",
+        "Adam Davison Smith"
+      ],
+      "year": 2006,
+      "openalexId": "W1873763122",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "265-284",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” TCC 2006, LNCS 3876, pp. 265–284.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11681878_14",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.48550/arXiv.2102.06387",
+      "title": "The Distributed Discrete Gaussian Mechanism for Federated Learning with Secure Aggregation",
+      "authors": [
+        "Peter Kairouz",
+        "Ziyu Liu",
+        "Thomas Steinke"
+      ],
+      "year": 2021,
+      "openalexId": "W3132435311",
+      "venue": "International Conference on Machine Learning",
+      "pages": "5201-5212",
+      "catalogId": "CL33126",
+      "catalogNote": "In the Master Catalog as CL33126.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "Peter Kairouz, Ziyu Liu and Thomas Steinke, “The Distributed Discrete Gaussian Mechanism for Federated Learning with Secure Aggregation,” ICML 2021, PMLR 139, pp. 5201–5212.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.2102.06387",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1145/3548606.3560557",
+      "title": "Eluding Secure Aggregation in Federated Learning via Model Inconsistency",
+      "authors": [
+        "Dario Pasquini",
+        "Danilo Francati",
+        "Giuseppe Ateniese"
+      ],
+      "year": 2022,
+      "openalexId": "W3212079419",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "2429-2443",
+      "catalogId": null,
+      "catalogNote": "Not in the Master Catalog.",
+      "abstractNote": "Notes were checked against the OpenAlex abstract or the paper's own summary; no section numbers are cited.",
+      "citation": "Dario Pasquini, Danilo Francati and Giuseppe Ateniese, “Eluding Secure Aggregation in Federated Learning via Model Inconsistency,” ACM CCS 2022, pp. 2429–2443.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3548606.3560557",
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}

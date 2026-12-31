@@ -1,0 +1,6 @@
+[
+  {"id": "dc-net", "title": "DC-net"},
+  {"id": "shamir-gate", "title": "Shamir Gate"},
+  {"id": "verifiable-ballot", "title": "Verifiable Ballot"},
+  {"id": "psi-gate", "title": "PSI Gate"}
+]

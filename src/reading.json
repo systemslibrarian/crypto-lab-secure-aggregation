@@ -1,0 +1,66 @@
+[
+  {
+    "label": "The protocol",
+    "citation": "Keith Bonawitz, Vladimir Ivanov, Ben Kreuter, Antonio Marcedone, H. Brendan McMahan, Sarvar Patel, Daniel Ramage, Aaron Segal and Karn Seth, “Practical Secure Aggregation for Privacy-Preserving Machine Learning,” ACM CCS 2017, pp. 1175–1191.",
+    "doi": "10.1145/3133956.3133982",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Masks that cancel: Pairwise masks from key agreement: each pair of users agrees on a seed, one adds the expanded mask and the other subtracts it, so every message the server sees is masked and their sum is exact. A user drops out: Each user Shamir-shares its masking key among the others, so that survivors can rebuild the masks of users who drop; the paper proves security even if an arbitrarily chosen subset of users drop out at any time. A message that arrives late: Double masking: a second, self mask, also secret-shared, and the rule that an honest user reveals for each other user either its share of the masking key or its share of the self mask, never both. It defends against a server that calls a slow user dropped. Splitting the survivors: Security is proved in the honest-but-curious and active settings, with the threshold chosen against how many users may collude with the server. The actively secure version adds a consistency round in which users sign the list of survivors they were sent. Challenge: The protocol the game runs: real key agreement, real shares and the honest server’s unmasking, with the server choosing which users it says dropped."
+  },
+  {
+    "label": "Secret sharing",
+    "citation": "Adi Shamir, “How to Share a Secret,” Communications of the ACM 22(11), 1979, pp. 612–613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "A user drops out: Sharing with a threshold: a secret is the constant term of a random polynomial of degree t − 1, and each share is one of its values. Any t shares fix it; fewer reveal nothing. Splitting the survivors: Fewer than t shares say nothing about a secret — which is why the server needs t shares of each kind, and why the threshold decides whether splitting the survivors works."
+  },
+  {
+    "label": "Key agreement",
+    "citation": "Whitfield Diffie and Martin E. Hellman, “New Directions in Cryptography,” IEEE Transactions on Information Theory 22(6), 1976, pp. 644–654.",
+    "doi": "10.1109/TIT.1976.1055638",
+    "catalogId": "CL10131",
+    "checkedUtc": "2026-12-31",
+    "note": "Masks that cancel: The key agreement behind each pair’s seed: two users who have never met agree on a secret over an open channel. Here it runs on the P-256 curve."
+  },
+  {
+    "label": "Masks that cancel, first",
+    "citation": "David Chaum, “The Dining Cryptographers Problem: Unconditional Sender and Recipient Untraceability,” Journal of Cryptology 1(1), 1988, pp. 65–75.",
+    "doi": "10.1007/BF00206326",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Masks that cancel: The dining cryptographers: keys shared in pairs that cancel when every participant’s output is combined — the idea secure aggregation scales up to thousands of phones."
+  },
+  {
+    "label": "Scaling up",
+    "citation": "James Bell, Kallista Bonawitz, Adrià Gascón, Tancrède Lepoint and Mariana Raykova, “Secure Single-Server Aggregation with (Poly)Logarithmic Overhead,” ACM CCS 2020, pp. 1253–1269.",
+    "doi": "10.1145/3372297.3417885",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "A user drops out: Replaces the complete graph of pairs, whose cost for each user grows with the number of users, by a sparse graph of logarithmic degree, keeping security against a server that controls a fraction of the clients and correctness with a fraction of them dropping out."
+  },
+  {
+    "label": "Differential privacy",
+    "citation": "Cynthia Dwork, Frank McSherry, Kobbi Nissim and Adam Smith, “Calibrating Noise to Sensitivity in Private Data Analysis,” TCC 2006, LNCS 3876, pp. 265–284.",
+    "doi": "10.1007/11681878_14",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "The sum is what leaks: Noise calibrated to how much one person can change a result — here, a whole user’s input — is the standard way to make a difference of two sums say little about anyone."
+  },
+  {
+    "label": "Noise inside the sum",
+    "citation": "Peter Kairouz, Ziyu Liu and Thomas Steinke, “The Distributed Discrete Gaussian Mechanism for Federated Learning with Secure Aggregation,” ICML 2021, PMLR 139, pp. 5201–5212.",
+    "doi": "10.48550/arXiv.2102.06387",
+    "catalogId": "CL33126",
+    "checkedUtc": "2026-12-31",
+    "note": "The sum is what leaks: Combines secure aggregation with discrete Gaussian noise that the users add themselves, so that the sum the server unmasks is already differentially private."
+  },
+  {
+    "label": "A server around the protocol",
+    "citation": "Dario Pasquini, Danilo Francati and Giuseppe Ateniese, “Eluding Secure Aggregation in Federated Learning via Model Inconsistency,” ACM CCS 2022, pp. 2429–2443.",
+    "doi": "10.1145/3548606.3560557",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "The sum is what leaks: Shows a malicious server learning about individual users’ training data whatever secure-aggregation protocol is used, by exploiting the federated learning around it — this exhibit’s lesson: the protocol guards the sum, not what the server does with sums. Challenge: The kind of freedom the two-round exercise uses: secure aggregation cannot stop a server that chooses what it aggregates."
+  }
+]

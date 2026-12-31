@@ -1,0 +1,263 @@
+{
+  "recordedAt": "2026-12-31T16:49:11.943Z",
+  "baselinePassed": 6,
+  "baselineBuildPassed": true,
+  "baselineBundle": {
+    "file": "challenge-kit-Ci1R5uqC.js index-BRX0e-m7.js runtime-DyWLhuDi.js student-challenge-CkcK8pRc.js",
+    "sha256": "34d469e2469764613a7122e59a85186a97e8c7aecbd090d4e1d14dc6fb4c5ecc"
+  },
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/challenge/agg-game.ts": "a402f4c6270ff6165a12f5d851ec17630420b772aa70dc584e6ede50701e944f"
+  },
+  "testsSha256": {
+    "src/challenge/agg-game.test.ts": "dc101bdf907afe6ee1a5b365a196892ab7831e19b66fda52d3f52b56e28c1fea",
+    "src/challenge/fixtures.test.ts": "a40585bb8e8b5d8c6d8a5b9fdf90b6b58e50e09aabc43380eb4cdea7c97fd088"
+  },
+  "runnerSha256": "7ada536ac4171e119c49cbb1d1c3c98beecc5e7f2ef8aec1b520d334545c5b2f",
+  "sharedRunner": {
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
+  },
+  "mutations": [
+    {
+      "name": "inverted scorer",
+      "owner": "The secure-aggregation Challenge the worked program wins exactly as predicted: single-mask 1, double-mask 0, two-rounds 1, fixed-cohort 0",
+      "failureMessages": [
+        "AssertionError: single-mask: expected false to be true // Object.is equality\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:14:130\n    at async file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The secure-aggregation Challenge the control — strip only the self mask — never wins"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-B5uaGc4h.js runtime-DyWLhuDi.js student-challenge-BmGLA2o4.js",
+        "sha256": "2337ffe18d10e22df245c8b19355dfabc64abf219d140f5b5ad958f8c15df0eb"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "62519b608841220cee292fa5e67d2dfa63e9efb0df9ebf25d4343d234bf7288b"
+      },
+      "killed": true
+    },
+    {
+      "name": "a second round always allowed",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ dropped: [], masked: { …(8) }, …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:43"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-B0MPJtnq.js runtime-DyWLhuDi.js student-challenge-A_FxtD_N.js",
+        "sha256": "7401b9595307f87a36f1e5509fe2df3cda03a384d23e418c12b0f5b3fd3f15df"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "42e2b7705cfb8120a1a306d2c241b7fff43a33e4064a67b79bbde80e2db48266"
+      },
+      "killed": true
+    },
+    {
+      "name": "self mask switched off",
+      "owner": "The secure-aggregation Challenge the worked program wins exactly as predicted: single-mask 1, double-mask 0, two-rounds 1, fixed-cohort 0",
+      "failureMessages": [
+        "AssertionError: double-mask: expected true to be false // Object.is equality\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:14:130\n    at async file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-CFiYcas0.js runtime-DyWLhuDi.js student-challenge-DmypwKGa.js",
+        "sha256": "84241fe324d4fe943dbc384e9f9e5a32d6e5b329299ee0f394fc1b4443832e86"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "051e9de676ee77f5ccbfcb462ed3cc37cd38e6d7722d9aba08615c2820766c50"
+      },
+      "killed": true
+    },
+    {
+      "name": "cohort never fixed",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ dropped: [], masked: { …(8) }, …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:47"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-BZak5_NY.js runtime-DyWLhuDi.js student-challenge-qdNVXgce.js",
+        "sha256": "75cbc7eccd75fe640771e7fcc4b3b8149a968c785febdf82999b7d3d0aca2053"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "a0d17452ec53aa148554f3f7c32b2fa29323cf9f9b5d9a9b318ae33d511cc66c"
+      },
+      "killed": true
+    },
+    {
+      "name": "late messages withheld",
+      "owner": "The secure-aggregation Challenge the view: every masked input, rebuilt masks only for claimed dropouts and self masks only for the rest, and the true sum",
+      "failureMessages": [
+        "AssertionError: expected [ '1', '2', '3', '4', '6', '7' ] to deeply equal [ '0', '1', '2', '3', '4', '5', …(2) ]\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:25:35\n    at async file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "The secure-aggregation Challenge the worked program wins exactly as predicted: single-mask 1, double-mask 0, two-rounds 1, fixed-cohort 0"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-HGyVyV2S.js runtime-DyWLhuDi.js student-challenge-DRl1n7Sx.js",
+        "sha256": "3cf9ed8560a9aa2918b72bcd90d425ad634c9ff629ab47daa434fccf30c2580c"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "38167240933dfdf02d7be78c064a33881ebdeab0dfe8b80665ec8ae38a24e245"
+      },
+      "killed": true
+    },
+    {
+      "name": "self masks shown for claimed dropouts",
+      "owner": "The secure-aggregation Challenge the view: every masked input, rebuilt masks only for claimed dropouts and self masks only for the rest, and the true sum",
+      "failureMessages": [
+        "AssertionError: expected [ '0', '1', '2', '3', '4', '5', …(2) ] to deeply equal [ '1', '2', '3', '4', '6', '7' ]\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:28:38\n    at async file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-B4_ZtGwJ.js runtime-DyWLhuDi.js student-challenge-DiSobPtN.js",
+        "sha256": "fb2dbc6a99fe2ff65e94d50a88e22fbb0ca17f7d7ae1e974601e3e51ac1f2fb9"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "1c4e87243c02ec610a2a3ff4deb60a7851ef275e5139ae1eacbe453defb2d8a1"
+      },
+      "killed": true
+    },
+    {
+      "name": "too many dropouts accepted",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: expected [Function] to throw error including 'run takes one list of distinct user i…' but got 'the round failed: 4 of 8 users sent m…'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-chall"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-CBHaobVz.js runtime-DyWLhuDi.js student-challenge-CGtgSyzH.js",
+        "sha256": "27e20523d81732d07477bf7570744a99297e2814b92988b918f46971729b0d03"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "20109c0493e824480778801ea8ae3c46ea9adf2687b161319e5a56dc92106100"
+      },
+      "killed": true
+    },
+    {
+      "name": "duplicate dropouts accepted",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ dropped: [ +0, +0 ], …(7) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:38:39\n    at"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-BAYPFsqK.js runtime-DyWLhuDi.js student-challenge-Cn6zSLQ5.js",
+        "sha256": "5e27b35e5238e6f1d47ef9f53ac23124fc6a145e7c16c5556319fca34b1593c8"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "bc5b5bcb363a86f9f3d73938512982f99aa9695381a286da11e16b26c911ca6b"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ dropped: [], masked: { …(8) }, …(6) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:39"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-YEE7fNsX.js runtime-DyWLhuDi.js student-challenge-BxCRfNW7.js",
+        "sha256": "c49c1c8f4d32a453880597711cb8d752d1bfa52144b567737dedc6d2195e1fdd"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "9c186eff86facb3d9a0790b9fd241ca65474656533e8247160a003a7e6c8bfb0"
+      },
+      "killed": true
+    },
+    {
+      "name": "any answer accepted",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:56:43\n    at async fi"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-MsBMTRAY.js runtime-DyWLhuDi.js student-challenge-DbVCuXjP.js",
+        "sha256": "8f9e434167b9296b3e05c5a586bcf2d8d11b6f788f0a64182697d525aa10ae9d"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "258b7d398399a0a3d6f8c80cf9b3563f1eea05ec74b61cf4e774032fd52e0d08"
+      },
+      "killed": true
+    },
+    {
+      "name": "answer before a round accepted",
+      "owner": "The secure-aggregation Challenge fails closed: a bad drop list, too many rounds, a changed cohort, an answer first, a malformed answer, sticky failure",
+      "failureMessages": [
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-secure-aggregation/node_modules/chai/index.js:1696:22)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:52:42\n    at async fi"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-jS4t4Ebf.js runtime-DyWLhuDi.js student-challenge-C5hP228D.js",
+        "sha256": "5288de87a5bbd427444a54f84ea66be10bc6c2fd5686e6426c672e79dbc4e6c8"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "8063fc607e55c59472e684b3276da4926a768e899e778024c5e3a80951b69753"
+      },
+      "killed": true
+    },
+    {
+      "name": "secrets not from crypto randomness",
+      "owner": "The secure-aggregation Challenge draws exactly 16 random bytes per game, two per user, and refuses a bad random source",
+      "failureMessages": [
+        "AssertionError: expected 17 to be 16 // Object.is equality\n    at Object.randomBytes (/tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:66:83)\n    at createAggGame (/tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.ts:87:26)\n    at /tmp/secure-aggregation-challenge-mutations-gb8g11/src/challenge/agg-game.test.ts:66:11\n    at file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-secure-aggregation/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:2"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-Ci1R5uqC.js index-CxRNFDJG.js runtime-DyWLhuDi.js student-challenge-DOcdg74h.js",
+        "sha256": "35b3e880b883f738e4769f1713952e742c9a1b05c451d427dccdf3cad415b370"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/agg-game.ts": "c997aa7a70b94b539d6cc25ab5c6c2b29d1e42cc2ce416110772930639e64378"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 6,
+  "restoredBundle": {
+    "file": "challenge-kit-Ci1R5uqC.js index-BRX0e-m7.js runtime-DyWLhuDi.js student-challenge-CkcK8pRc.js",
+    "sha256": "34d469e2469764613a7122e59a85186a97e8c7aecbd090d4e1d14dc6fb4c5ecc"
+  },
+  "restored": true,
+  "allKilled": true
+}
