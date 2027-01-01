@@ -346,6 +346,7 @@ html[data-theme="light"] .exhibit-strip { --strip-line: var(--control-border); }
 .callout code { background: var(--surface-2); padding: 0.05em 0.3em; border-radius: 4px; }
 .callout-info { background: var(--surface); color: var(--text-dim); }
 .callout-danger { background: color-mix(in oklab, var(--bad) 12%, var(--surface)); border-color: var(--bad); color: var(--text); }
+.simplified-protocol p { margin: 0.35rem 0; }
 .callout-caveat { background: color-mix(in oklab, var(--alarm) 12%, var(--surface)); border-color: var(--alarm); color: var(--text); }
 
 /* ---------- attack / aggregate cards ---------- */

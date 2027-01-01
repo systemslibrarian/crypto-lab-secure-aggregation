@@ -1,5 +1,5 @@
-import { cancel, EMOJI, INPUTS, NAMES, type CancelRun } from '../agg/scenarios';
-import { h, numberInput, panelIntro, rawData, threatModel, verdict } from './dom';
+import { boundHolds, cancel, EMOJI, INPUT_MAX, INPUTS, NAMES, OVERFLOW_INPUTS, type CancelRun } from '../agg/scenarios';
+import { h, note, numberInput, panelIntro, rawData, threatModel, verdict } from './dom';
 import { vecDec, vecHex, w8, who } from './fmt';
 
 const N = 5;
@@ -17,11 +17,12 @@ export function renderMasksPanel(root: HTMLElement): void {
     return { input, wrap: h('div', { class: 'control' }, h('label', { for: `mk-in-${u}` }, `${NAMES[u]}’s counts (${EMOJI.join(' ')})`), input) };
   });
   const run = h('button', { type: 'button', class: 'btn btn-primary', id: 'mk-run' }, 'Draw new keys, mask and sum');
+  const overflow = h('button', { type: 'button', class: 'btn', id: 'mk-overflow' }, 'Fixture: totals past 2³²');
   const out = h('div', { id: 'mk-out', 'aria-live': 'polite' });
   let generation = 0;
-  async function render(): Promise<void> {
-    const inputs = fields.map((f) => parse(f.input.value));
-    fields.forEach((f, u) => (inputs[u] ? f.input.removeAttribute('aria-invalid') : f.input.setAttribute('aria-invalid', 'true')));
+  async function render(fixture = false): Promise<void> {
+    const inputs = fixture ? OVERFLOW_INPUTS.map((v) => [...v]) : fields.map((f) => parse(f.input.value));
+    if (!fixture) fields.forEach((f, u) => (inputs[u] ? f.input.removeAttribute('aria-invalid') : f.input.setAttribute('aria-invalid', 'true')));
     if (inputs.some((v) => v === null)) {
       out.replaceChildren(verdict('fail', 'INPUT REFUSED — give each user four whole numbers from 0 to 999999, separated by commas.'));
       out.querySelector('.verdict')?.setAttribute('data-verdict', 'refused-input');
@@ -48,7 +49,13 @@ export function renderMasksPanel(root: HTMLElement): void {
           ),
         ),
       ),
-      ok ? verdict('pass', 'THE MASKS CANCEL — the server adds five messages that each look random and gets the true totals, to the last unit.') : verdict('fail', 'THE MASKS DID NOT CANCEL.'),
+      fixture ? h('p', { class: 'help', id: 'mk-fixture' }, `Fixture inputs, outside the bound the fields enforce: each user’s first count is ${OVERFLOW_INPUTS[0][0].toLocaleString('en-US')}.`) : '',
+      !ok
+        ? verdict('fail', 'THE MASKS DID NOT CANCEL.')
+        : r.wrapped
+          ? verdict('alarm', `THE MASKS CANCEL — BUT ONLY MOD 2³². The ordinary totals are ${vecDec(r.ordinary)}; the server gets ${vecDec(r.sumMasked)}. Cancellation guarantees the sum mod 2³², not the ordinary sum.`)
+          : verdict('pass', 'THE MASKS CANCEL — the server adds five messages that each look random and gets the true totals, to the last unit.'),
+      h('p', { class: 'help', id: 'mk-ordinary', 'data-wrapped': String(r.wrapped) }, 'Ordinary totals, with no reduction: ', h('span', { 'data-field': 'sum-ordinary' }, vecDec(r.ordinary)), r.wrapped ? ' — at least one reached 2³², so the modular sum is not the ordinary one.' : ' — every one below 2³², so the modular sum is the ordinary sum.'),
       h('h3', {}, 'The ten pairs'),
       h('p', { class: 'help' }, 'Each pair agrees on a seed by ECDH P-256 — each side with its own private key and the other’s public key — and expands it into a mask. The higher-numbered user adds the mask, the lower one subtracts it.'),
       h(
@@ -68,18 +75,20 @@ export function renderMasksPanel(root: HTMLElement): void {
           ))),
         ),
       ),
-      rawData('mk-raw', 'The inputs, masked inputs, pair seeds and public keys as data', { inputs: r.inputs, masked: r.masked, pairs: r.pairs, publicKeys: r.publicKeys }),
+      rawData('mk-raw', 'The inputs, masked inputs, pair seeds and public keys as data', { inputs: r.inputs, masked: r.masked, pairs: r.pairs, publicKeys: r.publicKeys, ordinary: r.ordinary, wrapped: r.wrapped, fixture }),
     );
-    out.querySelector('.verdict')?.setAttribute('data-verdict', ok ? 'cancel' : 'no-cancel');
+    out.querySelector('.verdict')?.setAttribute('data-verdict', !ok ? 'no-cancel' : r.wrapped ? 'cancel-wrapped' : 'cancel');
   }
   run.addEventListener('click', () => void render());
+  overflow.addEventListener('click', () => void render(true));
   root.replaceChildren(
     panelIntro(
       'Masks that cancel',
       'Five phones each count how often four emoji were typed today. The server wants the totals across all five — to suggest emoji, say — but each phone’s counts are its owner’s business. Secure aggregation (Bonawitz et al., 2017) lets the server learn the sums and nothing else.',
       'The trick is pairwise masks. Every two users agree on a random mask; one adds it to its counts, the other subtracts it. Each message the server receives looks random, but in the sum every mask meets its opposite and vanishes. The same idea runs the dining cryptographers of Chaum (1988).',
     ),
-    h('fieldset', { class: 'controls' }, h('legend', {}, 'Each phone’s counts'), ...fields.map((f) => f.wrap), h('div', { class: 'action-row' }, run)),
+    Object.assign(note('info', h('strong', {}, 'Arithmetic mod 2³². '), `Every count, mask and sum is a word in Z/2³² — whole numbers mod 2³² = 4,294,967,296. Cancellation guarantees the sum mod 2³², not the ordinary sum; the two agree only while the true total stays below 2³². The fields accept counts from 0 to ${INPUT_MAX.toLocaleString('en-US')}, so ${N} users total at most ${(N * INPUT_MAX).toLocaleString('en-US')} per emoji and the bound ${boundHolds(N) ? 'holds' : 'fails'}. The fixture button breaks it on purpose.`), { id: 'mk-arith' }),
+    h('fieldset', { class: 'controls' }, h('legend', {}, 'Each phone’s counts'), ...fields.map((f) => f.wrap), h('div', { class: 'action-row' }, run, overflow)),
     out,
     threatModel({
       attacker: 'The server, honest but curious: it follows the protocol and looks at everything it receives.',

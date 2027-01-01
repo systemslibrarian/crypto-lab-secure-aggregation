@@ -663,6 +663,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await scanAt('Masks: the data opened');
   await page.locator('#panel-masks details.threat > summary').click();
   await scanAt('Masks: threat model opened');
+  await page.locator('#mk-overflow').click();
+  await expect(page.locator('#mk-out .verdict[data-verdict="cancel-wrapped"]')).toHaveCount(1);
+  await scanAt('Masks: the overflow fixture, cancelled mod 2^32 but wrapped');
 
   // ── A user drops out ────────────────────────────────────────────────────
   await openTab(page, /A user drops out/, '#panel-dropout');
@@ -698,6 +701,10 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#rd-run').click();
   await expect(page.locator('#rd-out .verdict[data-verdict="all-checks-passed-input-exposed"]')).toHaveCount(1, { timeout: 30_000 });
   await scanAt('Rounds: the negative-claim fixture');
+  await page.locator('#rd-changed').check();
+  await page.locator('#rd-run').click();
+  await expect(page.locator('#rd-out .verdict[data-verdict="all-checks-passed-difference-mixed"]')).toHaveCount(1, { timeout: 30_000 });
+  await scanAt('Rounds: the contrast fixture, Ben’s counts changed');
 
   // ── Student Python Challenge ────────────────────────────────────────────
   await openTab(page, /^Challenge$/, '#challenge');

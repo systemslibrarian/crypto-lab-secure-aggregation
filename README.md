@@ -14,11 +14,11 @@ This lab runs that protocol in the page. Key agreement is real ECDH P-256 on Web
 
 ## Exhibits
 
-1. **Masks that cancel** — five phones' emoji counts; every pair derives one seed from both sides; five messages that each look random sum to the exact totals. Edit the counts.
-2. **A user drops out** — pick who drops after masking; the naive sum is garbage; the survivors' shares rebuild the dropped keys and the exact total; below the threshold the round is refused.
+1. **Masks that cancel** — five phones' emoji counts; every pair derives one seed from both sides; five messages that each look random sum to the exact totals. Edit the counts. The arithmetic is in Z/2³², and the page says so: cancellation guarantees the sum mod 2³², which equals the ordinary sum only while the total stays below 2³² — true for the fields' bound (five users, counts up to 999,999); an overflow fixture breaks the bound and shows the total wrapping.
+2. **A user drops out** — pick who drops after masking; the naive sum is garbage; the survivors' shares rebuild the dropped keys and the exact total; below the threshold the round is refused. Labelled a simplified protocol: shares are handed over directly, not encrypted and authenticated, and the active version's consistency round is not run.
 3. **A message that arrives late** — the server says a user dropped, collects its key, then receives its message: with pairwise masks only, the input is read; with double masking, every survivor refuses the second share.
-4. **Splitting the survivors** — the server tells some users the target dropped and the rest that it survived; choose the threshold and the colluders, and run the attack in every combination.
-5. **The sum is what leaks** — the negative claim: two honest rounds, every check passes, and their difference is one user's counts.
+4. **Splitting the survivors** — the server tells some users the target dropped and the rest that it survived; choose the threshold and the colluders, and run the attack in every combination. Carries the same simplified-protocol label: this is the attack the consistency round exists to stop.
+5. **The sum is what leaks** — the negative claim: two honest rounds, every check passes, and their difference is one user's counts — provided every other user's counts are the same in both rounds, an assumption the page states. A contrast fixture changes Ben's counts between the rounds: every check still passes, and the difference is Ada's counts minus Ben's change — approximate disclosure, not exact recovery.
 6. **Challenge** — `def forge(oracle) -> dict:` in Python: play the server and learn user 0's input.
 
 ## When to Use It
@@ -34,7 +34,7 @@ https://systemslibrarian.github.io/crypto-lab-secure-aggregation/
 
 ## What Can Go Wrong
 
-With pairwise masks only, a server that falsely reports a dropout reads the "dropped" user's late message. With a threshold low enough for two groups of honest users plus colluders to each reach it, a server that tells different users different stories rebuilds both of a user's secrets. And whatever the protocol, a server that chooses its cohorts can learn a single user's input from two sums.
+With pairwise masks only, a server that falsely reports a dropout reads the "dropped" user's late message. With a threshold low enough for two groups of honest users plus colluders to each reach it, a server that tells different users different stories rebuilds both of a user's secrets. And whatever the protocol, a server that chooses its cohorts can learn a single user's input from two sums, exactly when the others' inputs repeat and approximately when they do not. A minimum cohort size alone does not stop this, and it is not differential privacy. Masked sums are sums mod 2³²: inputs must be bounded so that the total cannot wrap.
 
 ## Real-World Usage
 
@@ -55,11 +55,11 @@ npm run test:student-mutations
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 23 tests in 5 files** — SHA-256 against node:crypto; the PRG block by block and the opposite masks of a pair; Shamir reconstruction at every threshold from 2 to 7; ECDH P-256 agreeing on both sides, with node:crypto, and from a key rebuilt out of its shares; masks that cancel; dropouts recovered and refused below the threshold; the late message with single and double masking; the split attack at every threshold and number of colluders; the negative claim; the Challenge game, its fail-closed paths and its shared fixtures; the reading list.
+- **Unit tests (Vitest): 25 tests in 5 files** — SHA-256 against node:crypto; the PRG block by block and the opposite masks of a pair; Shamir reconstruction at every threshold from 2 to 7; ECDH P-256 agreeing on both sides, with node:crypto, and from a key rebuilt out of its shares; masks that cancel; dropouts recovered and refused below the threshold; the late message with single and double masking; the split attack at every threshold and number of colluders; the negative claim and its changed-input contrast; the overflow fixture and the input bound; the Challenge game, its fail-closed paths and its shared fixtures; the reading list.
 - **Native Python kit: 14 tests** — the same game, the PRG against the page's vectors, eight of the page's real rounds replayed through the kit's programs, the worked program and control, an oracle that offers `run` and nothing else in a separate process, caught misuse, answers sent as on the page, async programs, the 4-second limit and the `run_game.py` command. Passes on Python 3.14.
-- **Claims suite (Playwright): 20 tests** — five displayed-claim tests that re-derive the page from the evidence each exhibit publishes (every mask re-expanded with a PRG written in the test and every masked input re-added mod 2^32, every public key checked on P-256, the dropout totals, the late user's rebuilt key checked against its advertised public key and its masks recomputed with node:crypto ECDH, the split grid against the share-counting rule, and the negative-claim fixture), the reading section, and the Challenge's identity, exact runs, fail-closed paths, lifecycle, sharing and accessibility states.
+- **Claims suite (Playwright): 23 tests** — eight displayed-claim tests that re-derive the page from the evidence each exhibit publishes (every mask re-expanded with a PRG written in the test and every masked input re-added mod 2^32, every public key checked on P-256, the dropout totals, the late user's rebuilt key checked against its advertised public key and its masks recomputed with node:crypto ECDH, the split grid against the share-counting rule, the negative-claim fixture, and the three review checks of 2027-01-01: the changed-input contrast re-derived from the published inputs, the simplified-protocol labels, and the overflow fixture's ordinary totals computed in BigInt), the reading section, and the Challenge's identity, exact runs, fail-closed paths, lifecycle, sharing and accessibility states.
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
-- **Mutation ledgers: 27 of 27 killed** — 15 in `scripts/mutate.mjs` (masks that do not cancel, a stuck PRG counter, a skipped pair, wrong Lagrange signs, a round below the threshold, both kinds of share revealed, no self mask, dropped masks removed with the wrong sign, a truncated ECDH secret, colluders giving one kind, a second round that includes the target, a wrong total shown, both §4.1d bites and an accessibility bite) and 12 in `mutations/check-student-challenge.mjs` (inverted scorer, an extra round, the self mask off, the cohort never fixed, late messages withheld, self masks shown for dropouts, too many and duplicate dropouts, sticky failure, any answer, an answer before a round, the random source). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
+- **Mutation ledgers: 31 of 31 killed** — 19 in `scripts/mutate.mjs` (masks that do not cancel, a stuck PRG counter, a skipped pair, wrong Lagrange signs, a round below the threshold, both kinds of share revealed, no self mask, dropped masks removed with the wrong sign, a truncated ECDH secret, colluders giving one kind, a second round that includes the target, a wrong total shown, both §4.1d bites, an accessibility bite, and four from the review: wrapped totals never reported, the contrast fixture not changing Ben's counts, the negative claim losing its condition, and the simplified-protocol label hidden) and 12 in `mutations/check-student-challenge.mjs` (inverted scorer, an extra round, the self mask off, the cohort never fixed, late messages withheld, self masks shown for dropouts, too many and duplicate dropouts, sticky failure, any answer, an answer before a round, the random source). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
 - **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA, arithmetic and non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state in dark and light.
 
 ## Claim-to-evidence table
@@ -68,9 +68,11 @@ The full table is in [claims.md](claims.md).
 
 ## Negative claim
 
-> Secure aggregation hides each input inside the sum; it does not hide what the sum itself reveals. A server that aggregates two cohorts differing by one user learns that user's input from the difference, and every check of the protocol passes.
+> Secure aggregation hides each input inside the sum; it does not hide what the sum itself reveals. A server that aggregates two cohorts differing by one user, while every other member's input stays the same, learns that user's input exactly from the difference, and every check of the protocol passes.
 
-Evidence fixture (exhibit 05): round 1 aggregates all eight phones and round 2 every phone but Ada's, each with double masking and threshold 5; in both, every self mask is rebuilt from at least 5 shares, no user reveals a masking-key share, and the server learns exactly the cohort's totals — **EVERY CHECK PASSED — AND THE SERVER HAS ADA'S EXACT COUNTS**.
+Evidence fixture (exhibit 05): round 1 aggregates all eight phones and round 2 every phone but Ada's, each with double masking and threshold 5; in both, every self mask is rebuilt from at least 5 shares, no user reveals a masking-key share, and the server learns exactly the cohort's totals — **EVERY CHECK PASSED — AND THE SERVER HAS ADA'S EXACT COUNTS**. The contrast fixture (Ben's counts change) passes every check too, and its difference is not Ada's counts.
+
+The review of 2027-01-01 and what changed: [docs/review-2027-01-01.md](docs/review-2027-01-01.md).
 
 ## Notes on the brief
 

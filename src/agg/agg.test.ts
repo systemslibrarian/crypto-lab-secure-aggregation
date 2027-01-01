@@ -5,7 +5,7 @@ import { R, sumVecs, addVec } from './field';
 import { pairSign, prg, signedMask } from './prg';
 import { P, reconstruct, split } from './shamir';
 import { sha256, sha256Bytes, toHex } from './sha';
-import { cancel, dropout, DROPOUT_T, INPUTS, lateMessage, LATE_TARGET, splitAttack, splitPossible, twoRounds } from './scenarios';
+import { boundHolds, cancel, dropout, DROPOUT_T, INPUT_MAX, INPUTS, lateMessage, LATE_TARGET, OVERFLOW_INPUTS, splitAttack, splitPossible, twoRounds } from './scenarios';
 
 const nodeSha = (b: Buffer | string): string => createHash('sha256').update(b).digest('hex');
 const rand = (): bigint => BigInt(`0x${randomBytes(66).toString('hex')}`);
@@ -121,5 +121,37 @@ describe('exhibits', () => {
     expect(run.second.cohort).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(run.difference).toEqual(INPUTS[0]);
     expect(run.exposed).toBe(true);
+  });
+
+  // Review 2027-01-01, A1: exact subtraction needs the other members' inputs to repeat.
+  it('review A1: when Ben’s counts change between the rounds every check still passes, but the difference is Ada’s counts minus the change', async () => {
+    const run = await twoRounds(0, undefined, true);
+    for (const r of [run.first, run.second]) expect(r.rows.every((row) => row.ok && row.enforced)).toBe(true);
+    // By hand: Ben's round-2 counts are [4, 9, 2, 1] + [2, 0, 1, 0] = [6, 9, 3, 1];
+    // Ada's counts [12, 3, 7, 0] minus that change [2, 0, 1, 0] = [10, 3, 6, 0].
+    expect(run.second.inputs[0]).toEqual([6, 9, 3, 1]);
+    expect(run.difference).toEqual([10, 3, 6, 0]);
+    expect(run.exposed).toBe(false);
+    expect(run.changed).toBe(true);
+    // Unchanged: the same code path gives Ada's counts exactly.
+    expect((await twoRounds(0, undefined, false)).difference).toEqual([12, 3, 7, 0]);
+  });
+
+  // Review 2027-01-01, A3: cancellation guarantees the sum mod 2^32, not the ordinary sum.
+  it('review A3: past the input bound the masks still cancel mod 2^32 but the total wraps; inside it the two sums agree', async () => {
+    expect(INPUT_MAX).toBe(999_999);
+    expect(boundHolds(5)).toBe(true); // 5 × 999 999 = 4 999 995 < 4 294 967 296
+    expect(boundHolds(4295)).toBe(false); // 4295 × 999 999 = 4 294 995 705 ≥ 2^32
+    expect(boundHolds(4294)).toBe(true); // 4294 × 999 999 = 4 293 995 706 < 2^32
+    const wrapped = await cancel(OVERFLOW_INPUTS);
+    expect(wrapped.sumMasked).toEqual(wrapped.sumInputs);
+    // By hand: 5 × 10^9 = 5 000 000 000; minus 2^32 = 4 294 967 296 leaves 705 032 704.
+    expect(wrapped.ordinary).toEqual([5_000_000_000, 10, 3, 3]);
+    expect(wrapped.sumMasked).toEqual([705_032_704, 10, 3, 3]);
+    expect(wrapped.wrapped).toBe(true);
+    const inside = await cancel(Array.from({ length: 5 }, () => [INPUT_MAX, INPUT_MAX, 0, 1]));
+    expect(inside.ordinary).toEqual([4_999_995, 4_999_995, 0, 5]);
+    expect(inside.sumMasked).toEqual(inside.ordinary);
+    expect(inside.wrapped).toBe(false);
   });
 });

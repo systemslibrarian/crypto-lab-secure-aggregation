@@ -3,6 +3,7 @@ import { subVec } from '../agg/field';
 import { checkList } from './checks';
 import { h, panelIntro, rawData, threatModel, verdict } from './dom';
 import { vecDec, vecHex, who } from './fmt';
+import { simplifiedProtocol } from './simplified';
 
 export function renderDropoutPanel(root: HTMLElement): void {
   const boxes = Array.from({ length: DROPOUT_N }, (_, u) => {
@@ -56,6 +57,7 @@ export function renderDropoutPanel(root: HTMLElement): void {
       'Phones go offline. If a user drops after the others have masked against it, its partners’ masks have no opposite in the sum, and the total is garbage. Starting again each time someone drops would never finish.',
       `So before masking, each user splits its private masking key into Shamir shares (Shamir, 1979) and gives one to each other user. Any ${DROPOUT_T} shares rebuild the key; ${DROPOUT_T - 1} reveal nothing. When a user drops, the survivors hand the server their shares of its key, and the server recomputes the stray masks and removes them. Here ${DROPOUT_N} users, threshold ${DROPOUT_T}, pairwise masks only.`,
     ),
+    simplifiedProtocol('dr-simplified', 'What this panel shows is the recovery arithmetic: Shamir shares rebuilding a dropped user’s key and the server stripping its stray masks. Authenticated share transport would stop a server or network from reading or substituting shares; consistent survivor lists would stop the server telling different users different stories about who dropped (exhibit 04).'),
     h('fieldset', { class: 'controls' }, h('legend', {}, 'Who drops out after masking'), ...boxes.map((b) => b.wrap), h('div', { class: 'action-row' }, run)),
     out,
     threatModel({

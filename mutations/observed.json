@@ -1,9 +1,9 @@
 {
-  "ranAt": "2026-12-31T16:56:32.059Z",
-  "baselineBundle": "4a4f9d5775e057ce900bd87e648cdef1",
+  "ranAt": "2027-01-01T16:06:28.192Z",
+  "baselineBundle": "d147e03e9665445de10b265216345dd2",
   "restoredBundleMatches": true,
-  "killed": 15,
-  "total": 15,
+  "killed": 19,
+  "total": 19,
   "records": [
     {
       "id": "M01",
@@ -36,7 +36,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:45:3 › displayed claims › masks that cancel: every mask re-expanded and every masked input re-added outside the page; the totals are exact (5.3s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:45:3 › displayed claims › masks that cancel: every mask re-expanded and every masked input re-added outside the page; the totals are exact (5.5s)"
     },
     {
       "id": "M04",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:105:3 › displayed claims › the late message: the rebuilt key is the advertised one, and node:crypto’s key agreement strips the same masks (555ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:105:3 › displayed claims › the late message: the rebuilt key is the advertised one, and node:crypto’s key agreement strips the same masks (764ms)"
     },
     {
       "id": "M07",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:82:3 › displayed claims › dropout recovery: the survivors’ exact totals after one or two dropouts; three dropouts refused below the threshold (712ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:82:3 › displayed claims › dropout recovery: the survivors’ exact totals after one or two dropouts; three dropouts refused below the threshold (808ms)"
     },
     {
       "id": "M09",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:105:3 › displayed claims › the late message: the rebuilt key is the advertised one, and node:crypto’s key agreement strips the same masks (504ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:105:3 › displayed claims › the late message: the rebuilt key is the advertised one, and node:crypto’s key agreement strips the same masks (777ms)"
     },
     {
       "id": "M10",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:135:3 › displayed claims › splitting the survivors: every cell of the real-run grid matches the share-counting rule (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:135:3 › displayed claims › splitting the survivors: every cell of the real-run grid matches the share-counting rule (5.8s)"
     },
     {
       "id": "M11",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › the negative claim: two honest rounds pass every check and their difference is Ada’s input (30.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › the negative claim: two honest rounds pass every check and their difference is Ada’s input (30.7s)"
     },
     {
       "id": "M13",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:45:3 › displayed claims › masks that cancel: every mask re-expanded and every masked input re-added outside the page; the totals are exact (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:45:3 › displayed claims › masks that cancel: every mask re-expanded and every masked input re-added outside the page; the totals are exact (5.6s)"
     },
     {
       "id": "M14",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › the negative claim: two honest rounds pass every check and their difference is Ada’s input (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › the negative claim: two honest rounds pass every check and their difference is Ada’s input (5.9s)"
     },
     {
       "id": "M15",
@@ -157,7 +157,51 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › the negative claim: two honest rounds pass every check and their difference is Ada’s input (30.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:150:3 › displayed claims › the negative claim: two honest rounds pass every check and their difference is Ada’s input (30.8s)"
+    },
+    {
+      "id": "M16",
+      "what": "review A3: the ordinary totals are reduced mod 2^32 too, so a wrapped total is never reported",
+      "file": "src/agg/scenarios.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review A3: the arithmetic is mod 2\\\\^32\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:230:3 › displayed claims › review A3: the arithmetic is mod 2^32 with a stated input bound; the overflow fixture cancels mod 2^32 but its ordinary total wraps (5.7s)"
+    },
+    {
+      "id": "M17",
+      "what": "review A1: the contrast fixture leaves Ben’s counts unchanged, so the difference is Ada’s again",
+      "file": "src/agg/scenarios.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review A1: the repeated-input assumption is stated\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:180:3 › displayed claims › review A1: the repeated-input assumption is stated, and with Ben’s counts changed every check passes but the difference is not Ada’s input (30.7s)"
+    },
+    {
+      "id": "M18",
+      "what": "review A1: the negative claim loses its repeated-input condition",
+      "file": "src/ui/roundsPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review A1: the repeated-input assumption is stated\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:180:3 › displayed claims › review A1: the repeated-input assumption is stated, and with Ben’s counts changed every check passes but the difference is not Ada’s input (5.9s)"
+    },
+    {
+      "id": "M19",
+      "what": "review A2: the simplified-protocol label is hidden on both exhibits",
+      "file": "src/ui/simplified.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review A2: the dropout and split panels\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:217:3 › displayed claims › review A2: the dropout and split panels carry a visible simplified-protocol label (5.7s)"
     },
     {
       "id": "M12",
@@ -168,7 +212,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (1.5s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (2.3s)"
     }
   ]
 }

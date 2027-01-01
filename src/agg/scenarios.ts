@@ -6,7 +6,7 @@
 import { agree, bigToBytes } from './crypto';
 import { reconstruct } from './shamir';
 import { toHex } from './sha';
-import { eqVec, subVec, sumVecs, type Vec } from './field';
+import { addVec, eqVec, R, subVec, sumVecs, zeros, type Vec } from './field';
 import { prg, signedMask } from './prg';
 import { Cohort, seedOf, unmask, type Aggregate, type CheckRow, type RandomBytes, webRandom } from './protocol';
 
@@ -19,6 +19,24 @@ export const INPUTS: readonly Vec[] = [
 
 // ── 01 Masks that cancel ─────────────────────────────────────────────────────
 
+/** The page's input bound: each count is a whole number from 0 to INPUT_MAX. */
+export const INPUT_MAX = 999_999;
+/**
+ * Cancellation guarantees the sum mod 2^32, not the ordinary sum. The two agree
+ * whenever the ordinary total cannot reach 2^32: n users at most `max` each.
+ */
+export const boundHolds = (users: number, max = INPUT_MAX): boolean => users * max < R;
+/**
+ * A fixture outside that bound: five users whose first count is 10^9 each. The
+ * ordinary total of that column, 5·10^9, exceeds 2^32 = 4 294 967 296; mod 2^32
+ * it is 705 032 704.
+ */
+export const OVERFLOW_INPUTS: readonly Vec[] = [
+  [1_000_000_000, 0, 1, 2], [1_000_000_000, 1, 0, 0], [1_000_000_000, 2, 1, 0], [1_000_000_000, 3, 0, 1], [1_000_000_000, 4, 1, 0],
+];
+/** The ordinary (unreduced) column totals; exact in a double up to 2^53. */
+export const ordinarySums = (vs: readonly Vec[], m: number): number[] => vs.reduce<number[]>((acc, v) => acc.map((x, i) => x + v[i]), zeros(m));
+
 export interface PairRow { readonly u: number; readonly v: number; readonly seedByU: string; readonly seedByV: string; readonly maskU: Vec; readonly maskV: Vec }
 export interface CancelRun {
   readonly inputs: readonly Vec[];
@@ -27,6 +45,10 @@ export interface CancelRun {
   readonly publicKeys: string[];
   readonly sumMasked: number[];
   readonly sumInputs: number[];
+  /** The inputs' ordinary column totals, with no reduction mod 2^32. */
+  readonly ordinary: number[];
+  /** True when an ordinary total reached 2^32, so the modular sum is not the ordinary one. */
+  readonly wrapped: boolean;
 }
 
 export async function cancel(inputs: readonly Vec[] = INPUTS.slice(0, 5)): Promise<CancelRun> {
@@ -44,7 +66,9 @@ export async function cancel(inputs: readonly Vec[] = INPUTS.slice(0, 5)): Promi
       pairs.push({ u, v, seedByU, seedByV, maskU: signedMask(u, v, seedByU, 4), maskV: signedMask(v, u, seedByV, 4) });
     }
   }
-  return { inputs, masked, pairs, publicKeys: c.users.map((x) => x.mask.publicHex), sumMasked: sumVecs(masked, 4), sumInputs: sumVecs(inputs, 4) };
+  const sumInputs = sumVecs(inputs, 4);
+  const ordinary = ordinarySums(inputs, 4);
+  return { inputs, masked, pairs, publicKeys: c.users.map((x) => x.mask.publicHex), sumMasked: sumVecs(masked, 4), sumInputs, ordinary, wrapped: !eqVec(ordinary, sumInputs) };
 }
 
 // ── 02 A user drops out ──────────────────────────────────────────────────────
@@ -176,8 +200,16 @@ export const splitPossible = (t: number, collude: number, n = SPLIT_N): boolean 
 // ── 05 The sum is what leaks (the negative claim) ────────────────────────────
 
 export const ROUNDS_T = 5;
+/**
+ * The contrast fixture: between the rounds Ben's counts change by CHANGE. Exact
+ * subtraction needs every other member's input to be the same in both rounds.
+ */
+export const CHANGED_USER = 1;
+export const CHANGE: Vec = [2, 0, 1, 0];
 export interface Round {
   readonly cohort: number[];
+  /** Each member's input in this round, in cohort order. */
+  readonly inputs: Vec[];
   readonly aggregate: Aggregate;
   readonly rows: CheckRow[];
 }
@@ -187,10 +219,12 @@ export interface TwoRoundsRun {
   readonly difference: number[];
   readonly target: number;
   readonly exposed: boolean;
+  /** Whether the contrast fixture changed another member's input between the rounds. */
+  readonly changed: boolean;
 }
 
-async function round(cohort: number[], random: RandomBytes): Promise<Round> {
-  const inputs = cohort.map((u) => INPUTS[u]);
+async function round(cohort: number[], random: RandomBytes, inputOf: (u: number) => Vec = (u) => INPUTS[u]): Promise<Round> {
+  const inputs = cohort.map(inputOf);
   const c = await Cohort.create(inputs, { t: ROUNDS_T, selfMask: true }, random);
   const local = inputs.map((_, i) => i);
   const received = new Map<number, number[]>();
@@ -204,13 +238,19 @@ async function round(cohort: number[], random: RandomBytes): Promise<Round> {
     { key: 'one-share-kind', ok: c.users.every((u) => [...u.revealed.values()].every((k) => k === 'b')), enforced: true, text: 'no user revealed a masking-key share: nobody dropped, so only self-mask shares were asked for' },
     { key: 'sum', ok: aggregate.ok && eqVec(aggregate.sum!, sumVecs(inputs, 4)), enforced: true, text: 'the unmasked totals are exactly the cohort’s true totals' },
   ];
-  return { cohort, aggregate, rows };
+  return { cohort, inputs, aggregate, rows };
 }
 
-export async function twoRounds(target = 0, random: RandomBytes = webRandom): Promise<TwoRoundsRun> {
+/**
+ * Two honest rounds, the second without `target`. With `changed`, Ben's input in
+ * round 2 is his round-1 input plus CHANGE: the difference is then the target's
+ * input minus that change, not the target's input.
+ */
+export async function twoRounds(target = 0, random: RandomBytes = webRandom, changed = false): Promise<TwoRoundsRun> {
   const everyone = INPUTS.map((_, i) => i);
   const first = await round(everyone, random);
-  const second = await round(everyone.filter((u) => u !== target), random);
+  const later = (u: number): Vec => (changed && u === CHANGED_USER ? addVec(INPUTS[u], CHANGE) : INPUTS[u]);
+  const second = await round(everyone.filter((u) => u !== target), random, later);
   const difference = subVec(first.aggregate.sum!, second.aggregate.sum!);
-  return { first, second, difference, target, exposed: eqVec(difference, INPUTS[target]) };
+  return { first, second, difference, target, exposed: eqVec(difference, INPUTS[target]), changed };
 }

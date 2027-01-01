@@ -107,8 +107,8 @@ export const MUTATIONS = [
   {
     id: 'M11', what: 'the second round includes the target: the difference is zero',
     file: 'src/agg/scenarios.ts',
-    anchor: '  const second = await round(everyone.filter((u) => u !== target), random);',
-    replace: '  const second = await round(everyone.filter((u) => u !== target || u === 0), random);',
+    anchor: '  const second = await round(everyone.filter((u) => u !== target), random, later);',
+    replace: '  const second = await round(everyone.filter((u) => u !== target || u === 0), random, later);',
     owner: CLAIM('the negative claim: two honest rounds pass every check'),
   },
   {
@@ -131,6 +131,34 @@ export const MUTATIONS = [
     anchor: "    { key: 'double-masking', ok: c.opts.selfMask, enforced: true,",
     replace: "    { key: 'double-masking', ok: c.opts.selfMask, enforced: false,",
     owner: CLAIM('the negative claim: two honest rounds pass every check'),
+  },
+  {
+    id: 'M16', what: 'review A3: the ordinary totals are reduced mod 2^32 too, so a wrapped total is never reported',
+    file: 'src/agg/scenarios.ts',
+    anchor: 'vs.reduce<number[]>((acc, v) => acc.map((x, i) => x + v[i]), zeros(m));',
+    replace: 'vs.reduce<number[]>((acc, v) => acc.map((x, i) => (x + v[i]) % R), zeros(m));',
+    owner: CLAIM('review A3: the arithmetic is mod 2^32'),
+  },
+  {
+    id: 'M17', what: 'review A1: the contrast fixture leaves Ben’s counts unchanged, so the difference is Ada’s again',
+    file: 'src/agg/scenarios.ts',
+    anchor: '(changed && u === CHANGED_USER ? addVec(INPUTS[u], CHANGE) : INPUTS[u])',
+    replace: '(changed && u === CHANGED_USER ? addVec(INPUTS[u], zeros(CHANGE.length)) : INPUTS[u])',
+    owner: CLAIM('review A1: the repeated-input assumption is stated'),
+  },
+  {
+    id: 'M18', what: 'review A1: the negative claim loses its repeated-input condition',
+    file: 'src/ui/roundsPanel.ts',
+    anchor: 'differing by one user, while every other member’s input stays the same, learns',
+    replace: 'differing by one user learns',
+    owner: CLAIM('review A1: the repeated-input assumption is stated'),
+  },
+  {
+    id: 'M19', what: 'review A2: the simplified-protocol label is hidden on both exhibits',
+    file: 'src/ui/simplified.ts',
+    anchor: "{ class: 'callout callout-caveat simplified-protocol', id, 'data-label': 'simplified-protocol' }",
+    replace: "{ class: 'callout callout-caveat simplified-protocol', id, 'data-label': 'simplified-protocol', hidden: true }",
+    owner: CLAIM('review A2: the dropout and split panels'),
   },
   {
     id: 'M12', what: 'gate bite: muted text token darkened below 4.5:1',

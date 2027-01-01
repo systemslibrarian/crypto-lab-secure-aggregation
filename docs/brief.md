@@ -40,6 +40,8 @@ No brief for this lab existed in the 2026-11-23 brief set; this one was written 
 
 Secure aggregation hides each input inside the sum; it does not hide what the sum itself reveals. A server that aggregates two cohorts differing by one user learns that user's input from the difference, and every check of the protocol passes.
 
+*Amended 2027-01-01 (outside review A1): the claim on the page now reads "…differing by one user, while every other member's input stays the same, learns that user's input exactly from the difference…", and exhibit 05 has a contrast fixture in which Ben's counts change. See docs/review-2027-01-01.md.*
+
 ## 5. Non-goals
 
 The consistency round and signatures of the actively secure protocol, authenticated encryption of shares, quantization of real-valued model updates, differential-privacy noise, sparse communication graphs (Bell et al.), and real networks.

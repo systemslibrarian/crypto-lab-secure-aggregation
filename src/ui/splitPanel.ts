@@ -1,6 +1,7 @@
 import { NAMES, SPLIT_N, SPLIT_TARGET, splitAttack, splitPossible } from '../agg/scenarios';
 import { control, h, note, panelIntro, rawData, select, selectWrap, threatModel, toneChip, verdict } from './dom';
 import { vecDec } from './fmt';
+import { simplifiedProtocol } from './simplified';
 
 const TS = [2, 3, 4, 5, 6];
 const CS = [0, 1, 2];
@@ -69,6 +70,7 @@ export function renderSplitPanel(root: HTMLElement): void {
       `Double masking rests on each honest user revealing only one kind of share per user. But the server decides what each user is told. Here it tells some users that ${target} dropped and the rest that ${target} survived — each group answers honestly, with a different kind of share. If both groups reach the threshold, the server rebuilds both of ${target}’s secrets.`,
       `Users that collude with the server hand over both kinds. ${SPLIT_N} users, so ${SPLIT_N - 1} hold shares of ${target}’s secrets. Choose the threshold and the number of colluders.`,
     ),
+    simplifiedProtocol('sp-simplified', 'This attack is the one the consistency round exists for: with signed, checked survivor lists, honest users given different lists would notice and stop before revealing shares. It is run here against the honest-but-curious version, which has no such round.'),
     h('div', { class: 'controls' }, control('sp-t', 'Threshold t', selectWrap(t)), control('sp-c', 'Users colluding with the server', selectWrap(c))),
     out,
     h('div', { class: 'action-row' }, gridRun),
